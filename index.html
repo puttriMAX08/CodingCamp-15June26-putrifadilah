@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Life Dashboard ✨</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Theme Toggle -->
+  <button class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode">
+    <span class="theme-icon">🌙</span>
+  </button>
+
+  <div class="dashboard">
+
+    <!-- GREETING CARD -->
+    <div class="card greeting-card">
+      <div class="greeting-top">
+        <div class="time-display" id="timeDisplay">00:00:00</div>
+        <div class="date-display" id="dateDisplay">Loading...</div>
+      </div>
+      <div class="greeting-bottom">
+        <div class="greeting-text" id="greetingText">Hello!</div>
+        <button class="name-btn" id="nameBtn" title="Set your name">✏️ Set Name</button>
+      </div>
+    </div>
+
+    <!-- MIDDLE ROW -->
+    <div class="middle-row">
+
+      <!-- FOCUS TIMER CARD -->
+      <div class="card timer-card">
+        <div class="card-header">
+          <span class="card-icon">⏱️</span>
+          <h2 class="card-title">Focus Timer</h2>
+        </div>
+        <div class="timer-display" id="timerDisplay">25:00</div>
+        <div class="timer-mode-label" id="timerModeLabel">Pomodoro</div>
+        <div class="timer-controls">
+          <button class="btn btn-primary" id="startBtn">▶ Start</button>
+          <button class="btn btn-secondary" id="stopBtn">⏸ Pause</button>
+          <button class="btn btn-ghost" id="resetBtn">↺ Reset</button>
+        </div>
+        <div class="timer-settings">
+          <label class="settings-label">Custom Duration (min):</label>
+          <div class="settings-row">
+            <input type="number" id="customMinutes" class="custom-input" min="1" max="120" value="25" />
+            <button class="btn btn-accent" id="setTimerBtn">Set</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK LINKS CARD -->
+      <div class="card links-card">
+        <div class="card-header">
+          <span class="card-icon">🔗</span>
+          <h2 class="card-title">Quick Links</h2>
+        </div>
+        <div class="link-inputs">
+          <input type="text" id="linkName" class="text-input" placeholder="Link name..." />
+          <input type="url" id="linkUrl" class="text-input" placeholder="https://..." />
+          <button class="btn btn-primary" id="addLinkBtn">+ Add</button>
+        </div>
+        <div class="links-grid" id="linksGrid">
+          <!-- links rendered here -->
+        </div>
+      </div>
+
+    </div>
+
+    <!-- TODO CARD -->
+    <div class="card todo-card">
+      <div class="card-header">
+        <span class="card-icon">📋</span>
+        <h2 class="card-title">Tasks</h2>
+        <div class="todo-header-right">
+          <select class="sort-select" id="sortSelect">
+            <option value="default">Sort: Default</option>
+            <option value="az">A → Z</option>
+            <option value="za">Z → A</option>
+            <option value="done">Done Last</option>
+            <option value="undone">Done First</option>
+          </select>
+          <span class="task-counter" id="taskCounter">0 tasks</span>
+        </div>
+      </div>
+      <div class="todo-input-row">
+        <input type="text" id="taskInput" class="text-input" placeholder="Add a new task..." />
+        <button class="btn btn-primary" id="addTaskBtn">+ Add</button>
+      </div>
+      <div class="task-list" id="taskList">
+        <!-- tasks rendered here -->
+      </div>
+      <div class="empty-state" id="emptyState">
+        <span class="empty-icon">🌿</span>
+        <p>No tasks yet. Add one above!</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- NAME MODAL -->
+  <div class="modal-overlay" id="nameModal">
+    <div class="modal">
+      <h3 class="modal-title">What's your name?</h3>
+      <p class="modal-subtitle">Personalize your dashboard greeting</p>
+      <input type="text" id="nameInput" class="text-input modal-input" placeholder="Enter your name..." maxlength="30" />
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="cancelNameBtn">Cancel</button>
+        <button class="btn btn-primary" id="saveNameBtn">Save ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
